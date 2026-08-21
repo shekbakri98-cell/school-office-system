@@ -1,7 +1,6 @@
-﻿const { Pool } = require('pg');
+const { Pool } = require('pg');
 require('dotenv').config();
 
-// Yoo Render irratti ta'e connection string fayyadama, yoo local ta'e xirree XAMPP/Localhost
 const isProduction = process.env.NODE_ENV === 'production';
 
 const pool = new Pool({
@@ -10,10 +9,10 @@ const pool = new Pool({
     user: process.env.DB_USER || 'postgres',
     host: process.env.DB_HOST || 'localhost',
     database: process.env.DB_NAME || 'education_office',
-    password: process.env.DB_PASSWORD || 'password',
+    password: process.env.DB_PASSWORD || 'your_password', // Complete the broken line
     port: process.env.DB_PORT || 5432,
+    // Add SSL support for production environment
     ssl: isProduction ? { rejectUnauthorized: false } : false
 });
 
 module.exports = pool;
-
