@@ -1,19 +1,20 @@
-﻿const { Pool } = require('pg');
+const { Pool } = require('pg');
 require('dotenv').config();
 
-// Yoo Render irratti ta'e connection string fayyadama, yoo local ta'e xirree XAMPP/Localhost
-const isProduction = process.env.NODE_ENV === 'production';
+// DATABASE_URL Render irratti yoo argame (Production), SSL fi URL qofa fayyadama
+const isProduction = process.env.DATABASE_URL ? true : false;
 
 const pool = new Pool({
-    connectionString: isProduction ? process.env.DATABASE_URL : undefined,
-    // Config local (XAMPP/PostgreSQL local yoo ta'e)
-    user: process.env.DB_USER || 'postgres',
-    host: process.env.DB_HOST || 'localhost',
-    database: process.env.DB_NAME || 'education_office',
-    password: process.env.DB_PASSWORD || 'password',
-    port: process.env.DB_PORT || 5432,
+    connectionString: process.env.DATABASE_URL, // Render irratti kana dubbisa
+    
+    // Yoo Localhost ta'e hunda isaa asirraa dubbisa (DATABASE_URL yoo hin jirre)
+    user: isProduction ? undefined : (process.env.DB_USER || 'postgres'),
+    host: isProduction ? undefined : (process.env.DB_HOST || 'localhost'),
+    database: isProduction ? undefined : (process.env.DB_NAME || 'education_office'),
+    password: isProduction ? undefined : (process.env.DB_PASSWORD || 'password'),
+    port: isProduction ? undefined : (process.env.DB_PORT || 5432),
+    
     ssl: isProduction ? { rejectUnauthorized: false } : false
 });
 
 module.exports = pool;
-
