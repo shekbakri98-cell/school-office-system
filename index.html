@@ -1,46 +1,57 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="or">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Waajjira Barnootaa - Galmee</title>
+    <!-- Bootstrap 5 CSS CDN (Kan sirreeffame) -->
     <link href="https://jsdelivr.net" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f4f6f9 !important;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .card {
+            border-radius: 12px;
+        }
+    </style>
 </head>
-<body class="bg-light">
+<body>
 <div class="container mt-5">
-    <div class="row">
+    <div class="row g-4">
         <!-- Kutaa Unka Galmeessaa -->
         <div class="col-md-5">
             <div class="card shadow-sm p-4 bg-white border-0">
-                <h4 class="mb-4 text-primary">Galmee Mana Barumsaa</h4>
+                <h4 class="mb-4 text-primary fw-bold"><i class="bi bi-plus-circle"></i> Galmee Mana Barumsaa</h4>
                 <form action="/api/schools" method="POST">
                     <div class="mb-3">
-                        <label class="form-label">Maqaa Mana Barumsaa</label>
-                        <input type="text" name="school_name" class="form-選び form-control" required>
+                        <label class="form-label fw-semibold">Maqaa Mana Barumsaa</label>
+                        <!-- Qubeen jaappaan irraa sirreeffameera -->
+                        <input type="text" name="school_name" class="form-control" placeholder="Fkn. ICTVision Academy" required>
                     </div>
                     <div class="mb-3">
-                        <label class="form-label">Sadarkaa (Level)</label>
+                        <label class="form-label fw-semibold">Sadarkaa (Level)</label>
                         <select name="school_level" class="form-select">
                             <option value="Sad. 1ffaa (1-8)">Sad. 1ffaa (1-8)</option>
                             <option value="Sad. 2ffaa (9-12)">Sad. 2ffaa (9-12)</option>
                         </select>
                     </div>
                     <div class="mb-3">
-                        <label class="form-label">Abbummaa (Ownership)</label>
+                        <label class="form-label fw-semibold">Abbummaa (Ownership)</label>
                         <select name="ownership_type" class="form-select">
                             <option value="Mootummaa">Mootummaa</option>
                             <option value="Dhuunfa">Dhuunfa</option>
                         </select>
                     </div>
                     <div class="mb-3">
-                        <label class="form-label">Maqaa Daarektaraa</label>
-                        <input type="text" name="principal_name" class="form-control">
+                        <label class="form-label fw-semibold">Maqaa Daarektaraa</label>
+                        <input type="text" name="principal_name" class="form-control" placeholder="Maqaa Guutuu">
                     </div>
                     <div class="mb-3">
-                        <label class="form-label">Lakkoofsa Bilbilaa</label>
-                        <input type="text" name="phone_number" class="form-control">
+                        <label class="form-label fw-semibold">Lakkoofsa Bilbilaa</label>
+                        <input type="text" name="phone_number" class="form-control" placeholder="09...">
                     </div>
-                    <button type="submit" class="btn btn-primary w-100">Kuusi (Save)</button>
+                    <button type="submit" class="btn btn-primary w-100 fw-bold py-2">Kuusi (Save)</button>
                 </form>
             </div>
         </div>
@@ -48,10 +59,10 @@
         <!-- Kutaa Gabaasaa/Tarree -->
         <div class="col-md-7">
             <div class="card shadow-sm p-4 bg-white border-0">
-                <h4 class="mb-4 text-success">Maneen Barnootaa Galmaayan</h4>
+                <h4 class="mb-4 text-success fw-bold">Maneen Barnootaa Galmaayan</h4>
                 <div class="table-responsive">
-                    <table class="table table-striped align-middle">
-                        <thead>
+                    <table class="table table-hover align-middle">
+                        <thead class="table-light">
                             <tr>
                                 <th>ID</th>
                                 <th>Maqaa</th>
@@ -60,7 +71,9 @@
                             </tr>
                         </thead>
                         <tbody id="schoolTableBody">
-                            <!-- Daataan asitti fida -->
+                            <tr>
+                                <td colspan="4" class="text-center text-muted py-3">Daataan fe'amaa jira...</td>
+                            </tr>
                         </tbody>
                     </table>
                 </div>
@@ -69,26 +82,42 @@
     </div>
 </div>
 
+<!-- Bootstrap 5 JS Bundle CDN -->
+<script src="https://jsdelivr.net"></script>
+
 <script>
-    // Daataa backend irraa fiduu
+    // Daataa backend irraa fiduu (Error handling itti dabalameera)
     async function loadSchools() {
-        const res = await fetch('/api/schools');
-        const data = await res.json();
-        const tbody = document.getElementById('schoolTableBody');
-        tbody.innerHTML = '';
-        data.forEach(school => {
-            tbody.innerHTML += `
-                <tr>
-                    <td>${school.school_id}</td>
-                    <td><strong>${school.school_name}</strong></td>
-                    <td><span class="badge bg-secondary">${school.school_level}</span></td>
-                    <td>${school.principal_name || '-'}</td>
-                </tr>
+        try {
+            const res = await fetch('/api/schools');
+            if (!res.ok) throw new Error("Fetch error");
+            const data = await res.json();
+            const tbody = document.getElementById('schoolTableBody');
+            
+            if (!data || data.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="4" class="text-center text-muted py-3">Maneen barnootaa galmeeffaman hin jiran.</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = '';
+            data.forEach(school => {
+                tbody.innerHTML += `
+                    <tr>
+                        <td>#${school.school_id}</td>
+                        <td><strong>${school.school_name}</strong> <br><small class="text-muted">${school.ownership_type}</small></td>
+                        <td><span class="badge bg-info text-dark">${school.school_level}</span></td>
+                        <td>${school.principal_name || '-'}</td>
+                    </tr>
+                `;
+            });
+        } catch (err) {
+            console.error("Error loading schools:", err);
+            document.getElementById('schoolTableBody').innerHTML = `
+                <tr><td colspan="4" class="text-center text-danger py-3">Dogoggorri daataa fiduu irratti uumameera.</td></tr>
             `;
-        });
+        }
     }
     loadSchools();
 </script>
 </body>
 </html>
-
