@@ -4,7 +4,7 @@
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
-    "dev": "nodmon server.js"
+    "dev": "nodemon server.js"
   },
   "dependencies": {
     "dotenv": "^16.4.5",
