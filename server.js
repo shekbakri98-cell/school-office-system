@@ -1,6 +1,6 @@
 ﻿const express = require('express');
 const path = require('path');
-const pool = require('./config/db');
+const pool = require('./db'); 
 require('dotenv').config();
 
 const app = express();
