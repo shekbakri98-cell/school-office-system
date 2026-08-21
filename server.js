@@ -1,6 +1,6 @@
 const express = require('express');
 const path = require('path');
-const pool = require('./db'); // Kallattiin alatti waan jiruuf
+const pool = require('./db');
 require('dotenv').config();
 
 const app = express();
@@ -8,7 +8,14 @@ const PORT = process.env.PORT || 3000;
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
-app.use(express.static(path.join(__dirname))); // Faayilli index.html alatti waan jiruuf
+
+// Bootstrap fi CSS hundi akka sirriitti fe'amuuf kofla Root guutuu gadi dhiisna
+app.use(express.static(__dirname));
+
+// Kallattiin faayila index.html akka banu gochuuf
+app.get('/', (req, res) => {
+    res.sendFile(path.join(__dirname, 'index.html'));
+});
 
 // API Daataa Mana Barumsaa Ol-kuusu (POST)
 app.post('/api/schools', async (req, res) => {
@@ -29,13 +36,13 @@ app.post('/api/schools', async (req, res) => {
 app.get('/api/schools', async (req, res) => {
     try {
         const result = await pool.query('SELECT * FROM schools ORDER BY school_id DESC');
-        res.json(result.rows);
+        res.json(result.rows || []); // Yoo daataan hin jirre array duudaa deebisa
     } catch (err) {
         res.status(500).json({ error: err.message });
     }
 });
 
-// Jalqaba Database uumi, erga inni xumuramee booda Server kaasi (Amansiisaa)
+// Jalqaba Database uumi, erga inni xumuramee booda Server kaasi
 const startServer = async () => {
     try {
         await pool.query(`
@@ -50,13 +57,11 @@ const startServer = async () => {
         `);
         console.log("Gabateen PostgreSQL sirriitti uumameera.");
         
-        // Server amma nagaan ka'uu danda'a
         app.listen(PORT, () => {
             console.log(`Server kiyya port ${PORT} irratti ka'eera.`);
         });
     } catch (err) {
         console.error("Database connection failed:", err.message);
-        // Hamma database sirraawutti server xiqqaatee ka'ee akka erroor argisiisuuf
         app.listen(PORT, () => {
             console.log(`Server started with DB error on port ${PORT}`);
         });
