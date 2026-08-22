@@ -32,11 +32,18 @@
         <div class="flex-1 p-8 overflow-y-auto bg-slate-900">
             
             <!-- SECTION 1: MANNEEN BARNOOTAA -->
+           <h3 class="text-lg font-bold text-emerald-400 mb-4 flex items-center gap-2">🏫 Manneen Barnootaa Galmaa'an</h3>
+<!-- SEARCH BAR FOR SCHOOLS -->
+<div class="mb-4">
+    <input type="text" id="searchSchool" onkeyup="searchTable('schoolTableBody', 'searchSchool')" placeholder="🔍 Maqaadhaan barbaadi..." class="w-full p-2.5 border border-white/10 rounded-xl bg-slate-950/40 text-white text-xs">
+</div>
             <div id="section-schools" class="tab-content">
                 <div class="flex justify-between items-center border-b border-white/5 mb-6 pb-4">
                     <h2 class="text-2xl font-black text-white">Bulchiinsa Galmee Mana Barumsaa</h2>
                     <span class="text-xs text-indigo-300 bg-indigo-500/10 py-1 px-3 rounded-full border border-white/5 font-mono">Schools Tab</span>
                 </div>
+              
+
                 <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
                     <div class="bg-white/5 p-6 rounded-2xl border border-white/5 h-fit">
                         <h3 id="school-form-title" class="text-lg font-bold text-indigo-400 mb-4">📝 Galmeessi / Sirreessi</h3>
@@ -53,6 +60,12 @@
                 </div>
             </div>
             <!-- SECTION 2: BARSIISOTA -->
+         <h3 class="text-lg font-bold text-indigo-400 mb-4 flex items-center gap-2">👤 Barsiisota Galmaa'an</h3>
+<!-- SEARCH BAR FOR TEACHERS -->
+<div class="mb-4">
+    <input type="text" id="searchTeacher" onkeyup="searchTable('teacherTableBody', 'searchTeacher')" placeholder="🔍 Maqaadhaan barbaadi..." class="w-full p-2.5 border border-white/10 rounded-xl bg-slate-950/40 text-white text-xs">
+</div>
+
             <div id="section-teachers" class="tab-content style-display:none;" style="display: none;">
                 <div class="flex justify-between items-center border-b border-white/5 mb-6 pb-4">
                     <h2 class="text-2xl font-black text-white">Bulchiinsa Galmee Barsiisotaa</h2>
@@ -75,6 +88,12 @@
             </div>
 
             <!-- SECTION 3: QABEENYA -->
+      <h3 class="text-lg font-bold text-emerald-400 mb-4 flex items-center gap-2">📦 Qabeenya Galmaa'an</h3>
+<!-- SEARCH BAR FOR ASSETS -->
+<div class="mb-4">
+    <input type="text" id="searchAsset" onkeyup="searchTable('assetTableBody', 'searchAsset')" placeholder="🔍 Maqaadhaan barbaadi..." class="w-full p-2.5 border border-white/10 rounded-xl bg-slate-950/40 text-white text-xs">
+</div>
+
             <div id="section-assets" class="tab-content" style="display: none;">
                 <div class="flex justify-between items-center border-b border-white/5 mb-6 pb-4">
                     <h2 class="text-2xl font-black text-white">Bulchiinsa Qabeenya Mana Barnootaa</h2>
@@ -92,6 +111,7 @@
                             <button type="submit" class="w-full bg-blue-600 text-white p-3 rounded-xl font-bold cursor-pointer text-sm">💾 Qabeenya Kuusi</button>
                         </form>
                     </div>
+                   
                     <div class="lg:col-span-2 bg-white/5 p-6 rounded-2xl border border-white/5"><table class="table"><thead><tr class="border-b border-white/10 text-xs font-bold text-slate-400 font-mono"><th class="pb-3">Meeshaa</th><th class="pb-3">Baay'ina</th><th class="pb-3">Mana Barumsaa</th><th class="pb-3">Tarkaanfii</th></tr></thead><tbody id="assetTableBody"></tbody></table></div>
                 </div>
             </div>
