@@ -208,23 +208,38 @@ app.post('/api/reports/upload', requireLogin, upload.single('report_file'), asyn
     }
 });
 
-// API: Download Binary File safely from PostgreSQL using explicit Buffer allocations
-app.get('/api/reports/download/:id', requireLogin, async (req, res) => {
+// 4. FIXED REPORTS MANAGEMENT ENGINE (Bypass bytea memory block)
+app.get('/api/reports/list', requireLogin, async (req, res) => {
     try {
-        const result = await pool.query('SELECT file_name, file_data FROM system_reports WHERE report_id=$1', [req.params.id]);
-        if (result.rows.length === 0) return res.status(404).send("File not found.");
-
-        const record = result.rows[0];
-        
-        // FIXED: Safe dynamic allocation conversion format for raw BYTEA data blocks
-        const fileData = Buffer.from(record.file_data);
-
-        res.setHeader('Content-Disposition', `attachment; filename="${record.file_name}"`);
-        res.setHeader('Content-Type', 'application/octet-stream');
-        res.send(fileData);
+        const result = await pool.query('SELECT * FROM system_reports ORDER BY report_id DESC');
+        res.json(result.rows);
     } catch (err) {
-        console.error("Download error details:", err);
-        res.status(500).send("Download process execution error.");
+        res.status(500).json({ error: err.message });
+    }
+});
+
+app.post('/api/reports/upload', requireLogin, async (req, res) => {
+    const { report_title, report_content } = req.body;
+    const username = req.session.user.username;
+    try {
+        // Table reports kan kanaan dura uumame keessatti text qofa kuusa
+        await pool.query(
+            'INSERT INTO system_reports (report_title, file_name, file_data, uploaded_by) VALUES ($1, $2, $3, $4)',
+            [report_title, 'Text_Report', Buffer.from(report_content || ''), username]
+        );
+        res.redirect('/?tab=reports');
+    } catch (err) {
+        console.error(err);
+        res.status(500).send("Gabaasa kuusuun hin danda'amne.");
+    }
+});
+
+app.get('/api/reports/delete/:id', requireLogin, async (req, res) => {
+    try {
+        await pool.query('DELETE FROM system_reports WHERE report_id=$1', [req.params.id]);
+        res.redirect('/?tab=reports');
+    } catch (err) {
+        res.status(500).send("Delete error.");
     }
 });
 
