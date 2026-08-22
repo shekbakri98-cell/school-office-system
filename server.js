@@ -207,8 +207,7 @@ app.post('/api/reports/upload', requireLogin, upload.single('report_file'), asyn
         res.status(500).send(`<h1>Error: Faayilii upload gochuun hin danda'amne. Details: ${err.message}</h1>`);
     }
 });
-
-// 4. FIXED REPORTS MANAGEMENT ENGINE (Bypass bytea memory block)
+// 4. FIXED REPORTS MANAGEMENT ENGINE (hayyama daayirektaraaf banuu)
 app.get('/api/reports/list', requireLogin, async (req, res) => {
     try {
         const result = await pool.query('SELECT * FROM system_reports ORDER BY report_id DESC');
@@ -218,18 +217,19 @@ app.get('/api/reports/list', requireLogin, async (req, res) => {
     }
 });
 
+// FIXED ROUTE: Daayirektarri gabaasa barreessee kuusuu akka danda'uuf hayyama banuu
 app.post('/api/reports/upload', requireLogin, async (req, res) => {
     const { report_title, report_content } = req.body;
     const username = req.session.user.username;
     try {
-        // Table reports kan kanaan dura uumame keessatti text qofa kuusa
+        // Daayirektaraafis ta'e admin-ni as irratti gabaasa kuusuu danda'u (Block hin godhu)
         await pool.query(
             'INSERT INTO system_reports (report_title, file_name, file_data, uploaded_by) VALUES ($1, $2, $3, $4)',
             [report_title, 'Text_Report', Buffer.from(report_content || ''), username]
         );
         res.redirect('/?tab=reports');
     } catch (err) {
-        console.error(err);
+        console.error("Report save error:", err);
         res.status(500).send("Gabaasa kuusuun hin danda'amne.");
     }
 });
@@ -242,6 +242,11 @@ app.get('/api/reports/delete/:id', requireLogin, async (req, res) => {
         res.status(500).send("Delete error.");
     }
 });
+
+
+
+
+
 
 app.get('/api/reports/summary', requireLogin, async (req, res) => {
     try {
