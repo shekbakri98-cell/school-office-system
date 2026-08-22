@@ -1,94 +1,135 @@
 <!DOCTYPE html>
-<html lang="or">
+<html lang="om">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Waajjira Barnootaa - Galmee</title>
-    <link href="https://jsdelivr.net" rel="stylesheet">
+    <!-- Standalone Tailwind CSS Engine via CDN for styling stability -->
+    <script src="https://tailwindcss.com"></script>
 </head>
-<body class="bg-light">
-<div class="container mt-5">
-    <div class="row">
-        <!-- Kutaa Unka Galmeessaa -->
-        <div class="col-md-5">
-            <div class="card shadow-sm p-4 bg-white border-0">
-                <h4 class="mb-4 text-primary">Galmee Mana Barumsaa</h4>
-                <form action="/api/schools" method="POST">
-                    <div class="mb-3">
-                        <label class="form-label">Maqaa Mana Barumsaa</label>
-                        <input type="text" name="school_name" class="form-選び form-control" required>
-                    </div>
-                    <div class="mb-3">
-                        <label class="form-label">Sadarkaa (Level)</label>
-                        <select name="school_level" class="form-select">
-                            <option value="Sad. 1ffaa (1-8)">Sad. 1ffaa (1-8)</option>
-                            <option value="Sad. 2ffaa (9-12)">Sad. 2ffaa (9-12)</option>
-                        </select>
-                    </div>
-                    <div class="mb-3">
-                        <label class="form-label">Abbummaa (Ownership)</label>
-                        <select name="ownership_type" class="form-select">
-                            <option value="Mootummaa">Mootummaa</option>
-                            <option value="Dhuunfa">Dhuunfa</option>
-                        </select>
-                    </div>
-                    <div class="mb-3">
-                        <label class="form-label">Maqaa Daarektaraa</label>
-                        <input type="text" name="principal_name" class="form-control">
-                    </div>
-                    <div class="mb-3">
-                        <label class="form-label">Lakkoofsa Bilbilaa</label>
-                        <input type="text" name="phone_number" class="form-control">
-                    </div>
-                    <button type="submit" class="btn btn-primary w-100">Kuusi (Save)</button>
-                </form>
+<body class="bg-slate-900 text-slate-100 font-sans min-h-screen">
+
+    <div class="flex h-screen overflow-hidden">
+        
+        <!-- Sidebar Navigation (Matching previous premium school designs) -->
+        <div class="w-64 bg-slate-950 text-white p-5 flex flex-col justify-between shadow-2xl border-r border-white/5">
+            <div>
+                <div class="flex items-center gap-2 mb-6">
+                    <span class="text-2xl">🏛️</span>
+                    <h1 class="text-xl font-black text-indigo-400">Waajjira Barnootaa</h1>
+                </div>
+                <p class="text-indigo-300 text-xs p-3 rounded border border-indigo-500/20 bg-indigo-500/10 mb-6">
+                    Haala: <span class="font-bold text-white">Galmee Bulchiinsaa</span>
+                </p>
+                <nav class="space-y-2">
+                    <a href="/" class="flex items-center gap-3 p-3 rounded-xl bg-indigo-600 text-white font-medium shadow-lg shadow-indigo-600/20 transition">
+                        <span>🏫 Galmee Mana Barumsaa</span>
+                    </a>
+                </nav>
+            </div>
+            <div class="bg-white/5 p-3 rounded-xl border border-white/5 text-[10px] text-slate-500 font-mono text-center">
+                Node.js Backend v1.0.0
             </div>
         </div>
 
-        <!-- Kutaa Gabaasaa/Tarree -->
-        <div class="col-md-7">
-            <div class="card shadow-sm p-4 bg-white border-0">
-                <h4 class="mb-4 text-success">Maneen Barnootaa Galmaayan</h4>
-                <div class="table-responsive">
-                    <table class="table table-striped align-middle">
-                        <thead>
-                            <tr>
-                                <th>ID</th>
-                                <th>Maqaa</th>
-                                <th>Sadarkaa</th>
-                                <th>Daarektara</th>
-                            </tr>
-                        </thead>
-                        <tbody id="schoolTableBody">
-                            <!-- Daataan asitti fida -->
-                        </tbody>
-                    </table>
-                </div>
+        <!-- Main Content Area -->
+        <div class="flex-1 p-8 overflow-y-auto bg-slate-900">
+            <div class="flex justify-between items-center border-b border-white/5 mb-6 pb-4">
+                <h2 class="text-2xl font-black text-white tracking-tight">Galmee Mana Barumsaa</h2>
+                <span class="text-xs text-indigo-300 bg-indigo-500/10 py-1 px-3 rounded-full font-mono border border-indigo-500/20">Render Online</span>
             </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                
+                <!-- REGISTRATION FORM BOX -->
+                <div class="lg:col-span-1 bg-white/5 p-6 rounded-2xl shadow-xl border border-white/5 backdrop-blur-md h-fit">
+                    <h3 class="text-lg font-bold text-indigo-400 mb-4 flex items-center gap-2">📝 Odeeffannoo Galmeessi</h3>
+                    <!-- Form actions mapped to backend route handler -->
+                    <form action="/add-school" method="post" class="space-y-4">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-400 uppercase mb-2">Maqaa Mana Barumsaa</label>
+                            <input type="text" name="school_name" placeholder="fkn, Mana Barumsa Ifa Boruu" class="w-full p-3 border border-white/10 rounded-xl bg-slate-950/40 text-white text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" required>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-slate-400 uppercase mb-2">Sadarkaa (Level)</label>
+                            <select name="level" class="w-full p-3 border border-white/10 rounded-xl bg-slate-950/40 text-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" required>
+                                <option value="Sad. 1ffaa (1-8)" class="text-slate-900">Sad. 1ffaa (1-8)</option>
+                                <option value="Sad. 2ffaa (9-12)" class="text-slate-900">Sad. 2ffaa (9-12)</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-slate-400 uppercase mb-2">Abbummaa (Ownership)</label>
+                            <select name="ownership" class="w-full p-3 border border-white/10 rounded-xl bg-slate-950/40 text-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" required>
+                                <option value="Mootummaa" class="text-slate-900">Mootummaa</option>
+                                <option value="Dhuunfa" class="text-slate-900">Dhuunfa</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-slate-400 uppercase mb-2">Maqaa Daarektaraa</label>
+                            <input type="text" name="director_name" placeholder="Maqaa Guutuu" class="w-full p-3 border border-white/10 rounded-xl bg-slate-950/40 text-white text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" required>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-slate-400 uppercase mb-2">Lakkoofsa Bilbilaa</label>
+                            <input type="text" name="phone" placeholder="+251..." class="w-full p-3 border border-white/10 rounded-xl bg-slate-950/40 text-white text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" required>
+                        </div>
+
+                        <button type="submit" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white p-3 rounded-xl font-bold shadow-lg shadow-indigo-600/20 transition cursor-pointer text-sm">
+                            💾 Kuusi (Save)
+                        </button>
+                    </form>
+                </div>
+
+                <!-- REGISTERED SCHOOLS TABLE VIEW -->
+                <div class="lg:col-span-2 bg-white/5 p-6 rounded-2xl shadow-xl border border-white/5 backdrop-blur-md">
+                    <h3 class="text-lg font-bold text-emerald-400 mb-4 flex items-center gap-2">🏫 Manneen Barnootaa Galmaa'an</h3>
+                    
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="border-b border-white/10 text-xs uppercase font-bold text-slate-400 font-mono">
+                                    <th class="pb-3">ID</th>
+                                    <th class="pb-3">Maqaa</th>
+                                    <th class="pb-3">Sadarkaa</th>
+                                    <th class="pb-3">Abbummaa</th>
+                                    <th class="pb-3">Daarektara</th>
+                                    <th class="pb-3">Bilbila</th>
+                                </tr>
+                            </thead>
+                            <tbody class="text-sm text-slate-300 divide-y divide-white/5">
+                                <!-- Node.js/EJS data arrays loop dynamically map downstream here -->
+                                {% if schools and schools.length > 0 %}
+                                    {% for school in schools %}
+                                    <tr class="hover:bg-white/5 transition">
+                                        <td class="py-3.5 font-mono text-xs text-slate-400">{{ school.id }}</td>
+                                        <td class="py-3.5 font-bold text-white">{{ school.school_name }}</td>
+                                        <td class="py-3.5">{{ school.level }}</td>
+                                        <td class="py-3.5">
+                                            <span class="px-2 py-0.5 rounded text-xs {{ 'bg-emerald-500/10 text-emerald-400' if school.ownership == 'Mootummaa' else 'bg-amber-500/10 text-amber-400' }}">
+                                                {{ school.ownership }}
+                                            </span>
+                                        </td>
+                                        <td class="py-3.5 font-medium">{{ school.director_name }}</td>
+                                        <td class="py-3.5 font-mono text-xs text-indigo-300">{{ school.phone }}</td>
+                                    </tr>
+                                    {% endfor %}
+                                {% else %}
+                                    <tr>
+                                        <td colspan="6" class="py-8 text-center text-xs text-slate-500 font-mono uppercase tracking-wider">⚠️ Hanga ammaatti manni barnootaa galmaaye hin jiru.</td>
+                                    </tr>
+                                {% endif %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </div>
+
         </div>
     </div>
-</div>
 
-<script>
-    // Daataa backend irraa fiduu
-    async function loadSchools() {
-        const res = await fetch('/api/schools');
-        const data = await res.json();
-        const tbody = document.getElementById('schoolTableBody');
-        tbody.innerHTML = '';
-        data.forEach(school => {
-            tbody.innerHTML += `
-                <tr>
-                    <td>${school.school_id}</td>
-                    <td><strong>${school.school_name}</strong></td>
-                    <td><span class="badge bg-secondary">${school.school_level}</span></td>
-                    <td>${school.principal_name || '-'}</td>
-                </tr>
-            `;
-        });
-    }
-    loadSchools();
-</script>
 </body>
 </html>
-
