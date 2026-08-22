@@ -220,17 +220,15 @@
         document.getElementById('principal_name').value = s.principal_name || '';
         document.getElementById('phone_number').value = s.phone_number || '';
     }
-
-    const urlParams = new URLSearchParams(window.location.search);
-    if(urlParams.get('tab')) { switchTab(urlParams.get('tab')); }
-    loadData();
-            // 4. Fetch Uploaded Reports List
+ // 4. Fetch Uploaded Reports List
         const resRList = await fetch('/api/reports/list'); const rList = await resRList.json();
         const tbodyR = document.getElementById('reportUploadTableBody'); tbodyR.innerHTML = '';
         rList.forEach(r => {
             tbodyR.innerHTML += `<tr style="border-bottom:1px solid rgba(255,255,255,0.05);"><td class="py-4 font-bold text-white">${r.report_title}</td><td class="text-xs text-slate-400 font-mono">${r.file_name}</td><td>${r.uploaded_by}</td><td><a href="/api/reports/download/${r.report_id}" class="text-xs bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 px-2.5 py-1 rounded-lg" style="text-decoration:none;">📥 Download</a></td></tr>`;
         });
-
+    const urlParams = new URLSearchParams(window.location.search);
+    if(urlParams.get('tab')) { switchTab(urlParams.get('tab')); }
+    loadData();
 </script>
 </body>
 </html>
