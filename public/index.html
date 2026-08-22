@@ -20,6 +20,7 @@
                     <button onclick="switchTab('schools')" id="tab-schools" class="w-full text-left flex items-center gap-3 p-3 rounded-xl bg-indigo-600 text-white font-medium cursor-pointer">🏫 Manneen Barnootaa</button>
                     <button onclick="switchTab('teachers')" id="tab-teachers" class="w-full text-left flex items-center gap-3 p-3 rounded-xl text-slate-300 hover:bg-white/5 cursor-pointer">👤 Galmee Barsiisotaa</button>
                     <button onclick="switchTab('assets')" id="tab-assets" class="w-full text-left flex items-center gap-3 p-3 rounded-xl text-slate-300 hover:bg-white/5 cursor-pointer">📦 Qabeenya (Assets)</button>
+              <button onclick="switchTab('reports')" id="tab-reports" class="w-full text-left flex items-center gap-3 p-3 rounded-xl text-slate-300 hover:bg-white/5 cursor-pointer">📁 Faayilii Gabaasaa (Upload)</button>
                 </nav>
             </div>
             <div class="space-y-2">
@@ -101,6 +102,44 @@
                             <input type="text" name="school_name" placeholder="Mana Barumsaa Argamu" required>
                             <select name="condition" required><option value="Gaarii">Gaarii</option><option value="Hojii Irra Jiru">Hojii Irra Jiru</option><option value="Kan Mana Suphaa jiru">Kan Haayidame</option></select>
                             <button type="submit" class="w-full bg-blue-600 text-white p-3 rounded-xl font-bold cursor-pointer text-sm">💾 Qabeenya Kuusi</button>
+                                  <!-- SECTION 4: FAAYILII GABAASAA UPLOAD -->
+            <div id="section-reports" class="tab-content" style="display: none;">
+                <div class="flex justify-between items-center border-b border-white/5 mb-6 pb-4">
+                    <h2 class="text-2xl font-black text-white">Kuusaa Gabaasa Faayilii (PDF, Excel, Word, PPT)</h2>
+                </div>
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                    
+                    <!-- Form Box -->
+                    <div class="bg-white/5 p-6 rounded-2xl border border-white/5 h-fit">
+                        <h3 class="text-lg font-bold text-indigo-400 mb-4">📝 Faayilii Upload Godhi</h3>
+                        <form action="/api/reports/upload" method="POST" enctype="multipart/form-data" class="space-y-4">
+                            <input type="text" name="report_title" placeholder="Mata-duree Gabaasaa" required>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-400 mb-2 uppercase">Faayilii Filadhu (.pdf, .xlsx, .docx, .pptx)</label>
+                                <input type="file" name="report_file" accept=".pdf,.xlsx,.xls,.docx,.doc,.pptx,.ppt" required style="padding: 0.5rem;">
+                            </div>
+                            <button type="submit" class="w-full bg-indigo-600 text-white p-3 rounded-xl font-bold cursor-pointer text-sm">🚀 Gabaasa Kuusi (Upload)</button>
+                        </form>
+                    </div>
+
+                    <!-- Table List Box -->
+                    <div class="lg:col-span-2 bg-white/5 p-6 rounded-2xl border border-white/5">
+                        <h3 class="text-lg font-bold text-emerald-400 mb-4">📂 Tarree Gabaasa Ergamee</h3>
+                        <table class="table">
+                            <thead>
+                                <tr class="border-b border-white/10 text-xs font-bold text-slate-400 font-mono">
+                                    <th class="pb-3">Mata-duree</th>
+                                    <th class="pb-3">Maqaa Faayilii</th>
+                                    <th class="pb-3">Ergaa (By)</th>
+                                    <th class="pb-3">Tarkaanfii</th>
+                                </tr>
+                            </thead>
+                            <tbody id="reportUploadTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
                         </form>
                     </div>
                     <div class="lg:col-span-2 bg-white/5 p-6 rounded-2xl border border-white/5">
@@ -185,6 +224,13 @@
     const urlParams = new URLSearchParams(window.location.search);
     if(urlParams.get('tab')) { switchTab(urlParams.get('tab')); }
     loadData();
+            // 4. Fetch Uploaded Reports List
+        const resRList = await fetch('/api/reports/list'); const rList = await resRList.json();
+        const tbodyR = document.getElementById('reportUploadTableBody'); tbodyR.innerHTML = '';
+        rList.forEach(r => {
+            tbodyR.innerHTML += `<tr style="border-bottom:1px solid rgba(255,255,255,0.05);"><td class="py-4 font-bold text-white">${r.report_title}</td><td class="text-xs text-slate-400 font-mono">${r.file_name}</td><td>${r.uploaded_by}</td><td><a href="/api/reports/download/${r.report_id}" class="text-xs bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 px-2.5 py-1 rounded-lg" style="text-decoration:none;">📥 Download</a></td></tr>`;
+        });
+
 </script>
 </body>
 </html>
