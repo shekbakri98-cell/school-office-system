@@ -16,9 +16,10 @@ app.use(session({
     saveUninitialized: false,
     cookie: { maxAge: 24 * 60 * 60 * 1000 }
 }));
-
+// Database Multi-Table Seeder (Tables for Schools, Teachers, and Assets)
 async function initDB() {
     try {
+        // 1. Schools Table Verification
         await pool.query(`
             CREATE TABLE IF NOT EXISTS system_schools (
                 school_id SERIAL PRIMARY KEY,
@@ -29,6 +30,8 @@ async function initDB() {
                 phone_number VARCHAR(50)
             )
         `);
+
+        // 2. Teachers Table Verification
         await pool.query(`
             CREATE TABLE IF NOT EXISTS system_teachers (
                 teacher_id SERIAL PRIMARY KEY,
@@ -39,6 +42,8 @@ async function initDB() {
                 phone_number VARCHAR(50)
             )
         `);
+
+        // 3. Assets Table Verification
         await pool.query(`
             CREATE TABLE IF NOT EXISTS system_assets (
                 asset_id SERIAL PRIMARY KEY,
@@ -49,9 +54,36 @@ async function initDB() {
                 condition VARCHAR(50)
             )
         `);
-        console.log("PostgreSQL Multi-Tables initialized.");
+
+        // MOCK SEEDING: Seed sample teacher datasets if empty
+        const checkTeachers = await pool.query('SELECT COUNT(*) FROM system_teachers');
+        if (parseInt(checkTeachers.rows[0].count) === 0) {
+            await pool.query(`
+                INSERT INTO system_teachers (full_name, gender, subject, school_name, phone_number) VALUES
+                ('Barsiisa Alamaayyoo Tolasaa', 'Dhiira', 'Mathematics', 'Ifa Boruu', '+251911002233'),
+                ('Barsiisandee Caaltuu Damisee', 'Dhalaa', 'English Language', 'Ifa Boruu', '+251912445566'),
+                ('Barsiisa Keenaa Tarfassa', 'Dhiira', 'Physics', 'Biftu Jimmata', '+251920778899'),
+                ('Barsiisandee Toftuu Gadaa', 'Dhalaa', 'Chemistry', 'Biftu Jimmata', '+251935112244')
+            `);
+            console.log("Mock teacher data seeded successfully.");
+        }
+
+        // MOCK SEEDING: Seed sample asset datasets if empty
+        const checkAssets = await pool.query('SELECT COUNT(*) FROM system_assets');
+        if (parseInt(checkAssets.rows[0].count) === 0) {
+            await pool.query(`
+                INSERT INTO system_assets (asset_name, asset_type, quantity, school_name, condition) VALUES
+                ('Kompiutara Dell Core i5', 'Meeshaa Elektrooniks', 45, 'Ifa Boruu', 'Gaarii'),
+                ('Kofloo Barataa (Desks)', 'Meeshaa Mana Barumsaa', 240, 'Ifa Boruu', 'Hojii Irra Jiru'),
+                ('Pirojekitara Epson HD', 'Meeshaa Elektrooniks', 8, 'Biftu Jimmata', 'Gaarii'),
+                ('Meeshaa Lab (Microscopes)', 'Meeshaa Saayinsii', 15, 'Biftu Jimmata', 'Kan Mana Suphaa jiru')
+            `);
+            console.log("Mock assets data seeded successfully.");
+        }
+
+        console.log("PostgreSQL Multi-Tables checked and populated.");
     } catch (err) {
-        console.error("Database structural multi-table failed:", err);
+        console.error("Database structural multi-table creation or seeding failed:", err);
     }
 }
 initDB();
