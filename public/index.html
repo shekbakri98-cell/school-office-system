@@ -102,32 +102,39 @@
                             <input type="text" name="school_name" placeholder="Mana Barumsaa Argamu" required>
                             <select name="condition" required><option value="Gaarii">Gaarii</option><option value="Hojii Irra Jiru">Hojii Irra Jiru</option><option value="Kan Mana Suphaa jiru">Kan Haayidame</option></select>
                             <button type="submit" class="w-full bg-blue-600 text-white p-3 rounded-xl font-bold cursor-pointer text-sm">💾 Qabeenya Kuusi</button>
-                                  <!-- SECTION 4: FAAYILII GABAASAA UPLOAD -->
+                          <!-- SECTION 4: KUSAALEE GABAASAA (Text Report Interface) -->
             <div id="section-reports" class="tab-content" style="display: none;">
                 <div class="flex justify-between items-center border-b border-white/5 mb-6 pb-4">
-                    <h2 class="text-2xl font-black text-white">Kuusaa Gabaasa Faayilii (PDF, Excel, Word, PPT)</h2>
+                    <h2 class="text-2xl font-black text-white">Bulchiinsa Kuusaa Gabaasaa Waajjiraa</h2>
                 </div>
                 <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
                     
                     <!-- Form Box -->
                     <div class="bg-white/5 p-6 rounded-2xl border border-white/5 h-fit">
-                        <h3 class="text-lg font-bold text-indigo-400 mb-4">📝 Faayilii Upload Godhi</h3>
-                        <form action="/api/reports/upload" method="POST" enctype="multipart/form-data" class="space-y-4">
+                        <h3 class="text-lg font-bold text-indigo-400 mb-4">📝 Gabaasa Haaraa Barreessi</h3>
+                        <form action="/api/reports/upload" method="POST" class="space-y-4">
                             <input type="text" name="report_title" placeholder="Mata-duree Gabaasaa" required>
                             <div>
-                                <label class="block text-xs font-bold text-slate-400 mb-2 uppercase">Faayilii Filadhu (.pdf, .xlsx, .docx, .pptx)</label>
-                                <input type="file" name="report_file" accept=".pdf,.xlsx,.xls,.docx,.doc,.pptx,.ppt" required style="padding: 0.5rem;">
+                                <label class="block text-xs font-bold text-slate-400 mb-2 uppercase">Ibsa Gabaasaa (Content)</label>
+                                <textarea name="report_content" placeholder="Odeeffannoo gabaasaa asitti barreessi..." required style="w-full; min-height:8rem; outline:none; background-color:rgba(2,6,23,0.4); color:#fff; border:1px solid rgba(255,255,255,0.1); padding:0.75rem; border-radius:0.75rem; font-size:0.875rem; width:100%;"></textarea>
                             </div>
-                            <button type="submit" class="w-full bg-indigo-600 text-white p-3 rounded-xl font-bold cursor-pointer text-sm">🚀 Gabaasa Kuusi (Upload)</button>
+                            <button type="submit" class="w-full bg-indigo-600 text-white p-3 rounded-xl font-bold cursor-pointer text-sm">🚀 Gabaasa Kuusi (Save)</button>
                         </form>
                     </div>
 
                     <!-- Table List Box -->
                     <div class="lg:col-span-2 bg-white/5 p-6 rounded-2xl border border-white/5">
-                        <h3 class="text-lg font-bold text-emerald-400 mb-4">📂 Tarree Gabaasa Ergamee</h3>
+                        <h3 class="text-lg font-bold text-emerald-400 mb-4">📂 Gabaasaalee Kuusaman</h3>
+                        <div class="mb-4"><input type="text" id="searchReport" onkeyup="searchTable('reportUploadTableBody', 'searchReport')" placeholder="🔍 Maqaadhaan barbaadi..." class="w-full p-2.5 border border-white/10 rounded-xl bg-slate-950/40 text-white text-xs"></div>
                         <table class="table">
                             <thead>
-                                             <tbody id="reportUploadTableBody"></tbody>
+                                <tr class="border-b border-white/10 text-xs font-bold text-slate-400 font-mono">
+                                    <th class="pb-3">Mata-duree</th>
+                                    <th class="pb-3">Ergaa (By)</th>
+                                    <th class="pb-3">Tarkaanfii</th>
+                                </tr>
+                            </thead>
+                            <tbody id="reportUploadTableBody" class="text-sm text-slate-300"></tbody>
                         </table>
                     </div>
                 </div>
