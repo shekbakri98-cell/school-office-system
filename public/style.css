@@ -77,3 +77,29 @@ input:focus, select:focus { border-color: #6366f1; }
 .cursor-pointer { cursor: pointer; }
 .table { width: 100%; border-collapse: collapse; text-align: left; }
 .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; }
+/* FIXED SIDEBAR & SUBMIT BUTTON STYLES FOR VISIBILITY */
+nav button { 
+    background-color: transparent !important; 
+    color: #cbd5e1 !important; 
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+nav button:hover { 
+    background-color: rgba(255, 255, 255, 0.05) !important; 
+    color: #ffffff !important; 
+}
+/* Active Tab color matching logic */
+#tab-schools.bg-indigo-600, #tab-teachers.bg-indigo-600, #tab-assets.bg-indigo-600 {
+    background-color: #4f46e5 !important;
+    color: #ffffff !important;
+    border-color: #6366f1 !important;
+}
+
+/* Fix submit text visibility on white button */
+form button[type="submit"] {
+    color: #ffffff !important;
+    font-weight: 900 !important;
+    letter-spacing: 0.05em;
+}
+form button[type="submit"]:hover {
+    opacity: 0.9;
+}
