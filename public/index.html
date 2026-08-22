@@ -248,6 +248,12 @@
         document.getElementById('principal_name').value = s.principal_name || '';
         document.getElementById('phone_number').value = s.phone_number || '';
     }
+            // 4. Fetch Reports List Safely
+            const resRList = await fetch('/api/reports/list'); const rList = await resRList.json();
+            const tbodyR = document.getElementById('reportUploadTableBody'); tbodyR.innerHTML = '';
+            rList.forEach(r => {
+                tbodyR.innerHTML += `<tr style="border-bottom:1px solid rgba(255,255,255,0.05);"><td class="py-4 font-bold text-white">${r.report_title}</td><td>${r.uploaded_by}</td><td><a href="/api/reports/delete/${r.report_id}" class="text-xs bg-red-500/20 text-red-400 border border-red-500/30 px-2.5 py-1 rounded-lg">❌ Delete</a></td></tr>`;
+            });
 
     const urlParams = new URLSearchParams(window.location.search);
     if(urlParams.get('tab')) { switchTab(urlParams.get('tab')); }
