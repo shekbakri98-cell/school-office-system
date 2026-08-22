@@ -129,6 +129,29 @@
             tbodyA.innerHTML += `<tr style="border-bottom: 1px solid rgba(255,255,255,0.05);"><td class="py-4 font-bold text-white">${a.asset_name}</td><td>${a.quantity}</td><td>${a.school_name}</td><td><a href="/api/assets/delete/${a.asset_id}" class="text-xs bg-red-500/20 text-red-400 border border-red-500/30 px-2.5 py-1 rounded-lg" style="text-decoration:none;">❌ Delete</a></td></tr>`;
         });
     }
+// LIVE SEARCH ENGINE FOR ALL TABLES
+function searchTable(tableBodyId, inputId) {
+    const input = document.getElementById(inputId);
+    const filter = input.value.toLowerCase().trim();
+    const tbody = document.getElementById(tableBodyId);
+    const rows = tbody.getElementsByTagName('tr');
+
+    rows.forEach(row => {
+        // Sarara jalqabaa (Maqaa) irraa dubbisa
+        const nameCell = row.getElementsByTagName('td')[0]; 
+        if (nameCell) {
+            // Text cell keessa jiru addaan baasa
+            const nameText = nameCell.textContent || nameCell.innerText;
+            
+            // Yoo qubeen barreeffame keessa jiraate argisiisa, yoo dhabame dhoksa
+            if (nameText.toLowerCase().includes(filter)) {
+                row.style.display = "";
+            } else {
+                row.style.display = "none";
+            }
+        }
+    });
+}
 
     function editSchool(s) {
         document.getElementById('school-form-title').innerText = "✏️ Sirreessi: " + s.school_name;
