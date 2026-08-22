@@ -1,4 +1,35 @@
-// 1. GET ALL SCHOOLS API (Sirritti maqaa column hunda unka waliin wal-fakkaasuu)
+const express = require('express');
+const path = require('path');
+// Fixed pool initialization framework link
+const pool = require('./config/db'); 
+
+const app = express();
+const PORT = process.env.PORT || 3000;
+
+app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
+app.use(express.static(path.join(__dirname, 'public')));
+
+// Database Initializer Table (Yoo kuusaa keessa hin jirre uuma)
+async function initDB() {
+    try {
+        await pool.query(`
+            CREATE TABLE IF NOT EXISTS system_schools (
+                school_id SERIAL PRIMARY KEY,
+                school_name VARCHAR(100) NOT NULL,
+                school_level VARCHAR(50),
+                ownership_type VARCHAR(50),
+                principal_name VARCHAR(100),
+                phone_number VARCHAR(50)
+            )
+        `);
+        console.log("PostgreSQL system_schools table checked/created successfully.");
+    } catch (err) {
+        console.error("Database table initialization failed:", err);
+    }
+}
+initDB();
+// 1. GET ALL SCHOOLS API
 app.get('/api/schools', async (req, res) => {
     try {
         const result = await pool.query('SELECT * FROM system_schools ORDER BY school_id DESC');
@@ -9,9 +40,8 @@ app.get('/api/schools', async (req, res) => {
     }
 });
 
-// 2. POST ADD NEW SCHOOL (FIXED: req.body variables matched exactly with HTML input names)
+// 2. POST ADD NEW SCHOOL FROM HTML FORM
 app.post('/api/schools', async (req, res) => {
-    // HTML input names: school_name, school_level, ownership_type, principal_name, phone_number
     const { school_name, school_level, ownership_type, principal_name, phone_number } = req.body;
     try {
         await pool.query(
@@ -23,4 +53,18 @@ app.post('/api/schools', async (req, res) => {
         console.error("Error saving new school record:", err);
         res.status(500).send("<h1>Kuusaa irratti dogoggorri uumame.</h1>");
     }
+});
+
+// Basic test route to verify server live status
+app.get('/status', (req, res) => {
+    res.json({ status: "Live", message: "Node.js school service running successfully." });
+});
+
+// Render index layout file safely from public directory path
+app.get('/', (req, res) => {
+    res.sendFile(path.join(__dirname, 'public', 'index.html'));
+});
+
+app.listen(PORT, () => {
+    console.log(`Server is running smoothly on port ${PORT}`);
 });
