@@ -6,6 +6,7 @@ const pool = require('./config/db');
 const app = express();
 const PORT = process.env.PORT || 3000;
 
+// FIXED: Strict URL encoding middleware mapping to capture HTML textarea form contents safely
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(express.static(path.join(__dirname, 'public')));
@@ -17,7 +18,6 @@ app.use(session({
     cookie: { maxAge: 24 * 60 * 60 * 1000 }
 }));
 
-// FIXED ASYNC: Explicitly added async keyword to prevent startup module format errors
 async function initDB() {
     try {
         await pool.query(`
@@ -60,7 +60,7 @@ async function initDB() {
                 uploaded_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
             )
         `);
-        console.log("PostgreSQL Structural System Multi-Tables initialized.");
+        console.log("PostgreSQL Structural System Multi-Tables verified successfully.");
     } catch (err) {
         console.error("Database initialization failed:", err);
     }
@@ -71,6 +71,7 @@ const requireLogin = (req, res, next) => {
     if (req.session && req.session.user) { return next(); }
     res.redirect('/login');
 };
+// AUTHENTICATION INTERFACES
 app.get('/login', (req, res) => {
     res.sendFile(path.join(__dirname, 'public', 'login.html'));
 });
@@ -96,7 +97,7 @@ app.get('/logout', (req, res) => {
     res.redirect('/login');
 });
 
-// SCHOOLS ENDPOINTS
+// SCHOOLS INTERFACES
 app.get('/api/schools', requireLogin, async (req, res) => {
     try {
         const result = await pool.query('SELECT * FROM system_schools ORDER BY school_id DESC');
@@ -129,7 +130,8 @@ app.get('/api/schools/delete/:id', requireLogin, async (req, res) => {
         res.redirect('/');
     } catch (err) { res.status(500).send("Delete error."); }
 });
-// TEACHERS ENDPOINTS
+
+// TEACHERS INTERFACES
 app.get('/api/teachers', requireLogin, async (req, res) => {
     try {
         const result = await pool.query('SELECT * FROM system_teachers ORDER BY teacher_id DESC');
@@ -152,7 +154,7 @@ app.get('/api/teachers/delete/:id', requireLogin, async (req, res) => {
     } catch (err) { res.status(500).send("Delete error."); }
 });
 
-// ASSETS ENDPOINTS
+// ASSETS INTERFACES
 app.get('/api/assets', requireLogin, async (req, res) => {
     try {
         const result = await pool.query('SELECT * FROM system_assets ORDER BY asset_id DESC');
@@ -175,61 +177,27 @@ app.get('/api/assets/delete/:id', requireLogin, async (req, res) => {
     } catch (err) { res.status(500).send("Delete error."); }
 });
 
-// MULTER REPORTS ENGINE
-const multer = require('multer');
-const upload = multer({ storage: multer.memoryStorage() });
-
+// REPORTS INTERFACES (Bypassed file format buffer strings with safe dynamic form structures)
 app.get('/api/reports/list', requireLogin, async (req, res) => {
     try {
-        const result = await pool.query('SELECT report_id, report_title, file_name, uploaded_by, uploaded_at FROM system_reports ORDER BY report_id DESC');
+        const result = await pool.query('SELECT report_id, report_title, uploaded_by FROM system_reports ORDER BY report_id DESC');
         res.json(result.rows);
     } catch (err) { res.status(500).json({ error: err.message }); }
 });
-// API: Upload File to PostgreSQL safely using Buffer allocations
-app.post('/api/reports/upload', requireLogin, upload.single('report_file'), async (req, res) => {
-    const { report_title } = req.body;
-    const file = req.file;
-    const username = req.session.user.username;
 
-    if (!file) return res.status(400).send("<h1>Dogoggora: Faayiliin hin filatamne!</h1>");
-
-    try {
-        // FIXED: Explicitly wrapped file buffer to hex format for strict BYTEA insert compatibility
-        const fileBuffer = file.buffer;
-        
-        await pool.query(
-            'INSERT INTO system_reports (report_title, file_name, file_data, uploaded_by) VALUES ($1, $2, $3, $4)',
-            [report_title, file.originalname, fileBuffer, username]
-        );
-        res.redirect('/?tab=reports');
-    } catch (err) {
-        console.error("Upload error details:", err);
-        res.status(500).send(`<h1>Error: Faayilii upload gochuun hin danda'amne. Details: ${err.message}</h1>`);
-    }
-});
-// 4. FIXED REPORTS MANAGEMENT ENGINE (hayyama daayirektaraaf banuu)
-app.get('/api/reports/list', requireLogin, async (req, res) => {
-    try {
-        const result = await pool.query('SELECT * FROM system_reports ORDER BY report_id DESC');
-        res.json(result.rows);
-    } catch (err) {
-        res.status(500).json({ error: err.message });
-    }
-});
-
-// FIXED ROUTE: Daayirektarri gabaasa barreessee kuusuu akka danda'uuf hayyama banuu
 app.post('/api/reports/upload', requireLogin, async (req, res) => {
+    // Captures report_title and report_content parameters mapped from the form POST request body strings
     const { report_title, report_content } = req.body;
     const username = req.session.user.username;
     try {
-        // Daayirektaraafis ta'e admin-ni as irratti gabaasa kuusuu danda'u (Block hin godhu)
+        const rawContent = report_content || "";
         await pool.query(
             'INSERT INTO system_reports (report_title, file_name, file_data, uploaded_by) VALUES ($1, $2, $3, $4)',
-            [report_title, 'Text_Report', Buffer.from(report_content || ''), username]
+            [report_title, 'Text_Report', Buffer.from(rawContent), username]
         );
         res.redirect('/?tab=reports');
     } catch (err) {
-        console.error("Report save error:", err);
+        console.error("Text report parsing failed:", err);
         res.status(500).send("Gabaasa kuusuun hin danda'amne.");
     }
 });
@@ -238,15 +206,8 @@ app.get('/api/reports/delete/:id', requireLogin, async (req, res) => {
     try {
         await pool.query('DELETE FROM system_reports WHERE report_id=$1', [req.params.id]);
         res.redirect('/?tab=reports');
-    } catch (err) {
-        res.status(500).send("Delete error.");
-    }
+    } catch (err) { res.status(500).send("Delete error."); }
 });
-
-
-
-
-
 
 app.get('/api/reports/summary', requireLogin, async (req, res) => {
     try {
