@@ -103,3 +103,25 @@ form button[type="submit"] {
 form button[type="submit"]:hover {
     opacity: 0.9;
 }
+/* FIXED SUMMARY REPORT BOXES FOR HORIZONTAL GRID STABILITY */
+.grid-cols-1 {
+    display: flex !important;
+    flex-direction: row !important;
+    gap: 1.5rem !important;
+    width: 100% !important;
+    margin-bottom: 2rem !important;
+}
+
+.grid-cols-1 > div {
+    flex: 1 !important;
+    background-color: rgba(2, 6, 23, 0.4) !important;
+    border: 1px solid rgba(255, 255, 255, 0.05) !important;
+    padding: 1.25rem !important;
+    border-radius: 0.75rem !important;
+}
+
+@media (max-width: 768px) {
+    .grid-cols-1 {
+        flex-direction: column !important;
+    }
+}
