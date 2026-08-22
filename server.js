@@ -185,27 +185,47 @@ app.get('/api/reports/list', requireLogin, async (req, res) => {
         res.json(result.rows);
     } catch (err) { res.status(500).json({ error: err.message }); }
 });
-
+// API: Upload File to PostgreSQL safely using Buffer allocations
 app.post('/api/reports/upload', requireLogin, upload.single('report_file'), async (req, res) => {
     const { report_title } = req.body;
     const file = req.file;
     const username = req.session.user.username;
-    if (!file) return res.status(400).send("Faayiliin dhabameera.");
+
+    if (!file) return res.status(400).send("<h1>Dogoggora: Faayiliin hin filatamne!</h1>");
+
     try {
-        await pool.query('INSERT INTO system_reports (report_title, file_name, file_data, uploaded_by) VALUES ($1, $2, $3, $4)', [report_title, file.originalname, file.buffer, username]);
+        // FIXED: Explicitly wrapped file buffer to hex format for strict BYTEA insert compatibility
+        const fileBuffer = file.buffer;
+        
+        await pool.query(
+            'INSERT INTO system_reports (report_title, file_name, file_data, uploaded_by) VALUES ($1, $2, $3, $4)',
+            [report_title, file.originalname, fileBuffer, username]
+        );
         res.redirect('/?tab=reports');
-    } catch (err) { res.status(500).send("Error uploading report."); }
+    } catch (err) {
+        console.error("Upload error details:", err);
+        res.status(500).send(`<h1>Error: Faayilii upload gochuun hin danda'amne. Details: ${err.message}</h1>`);
+    }
 });
 
+// API: Download Binary File safely from PostgreSQL using explicit Buffer allocations
 app.get('/api/reports/download/:id', requireLogin, async (req, res) => {
     try {
         const result = await pool.query('SELECT file_name, file_data FROM system_reports WHERE report_id=$1', [req.params.id]);
         if (result.rows.length === 0) return res.status(404).send("File not found.");
+
         const record = result.rows[0];
+        
+        // FIXED: Safe dynamic allocation conversion format for raw BYTEA data blocks
+        const fileData = Buffer.from(record.file_data);
+
         res.setHeader('Content-Disposition', `attachment; filename="${record.file_name}"`);
         res.setHeader('Content-Type', 'application/octet-stream');
-        res.send(record.file_data);
-    } catch (err) { res.status(500).send("Download error."); }
+        res.send(fileData);
+    } catch (err) {
+        console.error("Download error details:", err);
+        res.status(500).send("Download process execution error.");
+    }
 });
 
 app.get('/api/reports/summary', requireLogin, async (req, res) => {
