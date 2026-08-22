@@ -86,6 +86,18 @@ async function initDB() {
         console.error("Database structural multi-table creation or seeding failed:", err);
     }
 }
+        // 4. Reports Upload Tracking Table (Haaraa)
+        await pool.query(`
+            CREATE TABLE IF NOT EXISTS system_reports (
+                report_id SERIAL PRIMARY KEY,
+                report_title VARCHAR(100) NOT NULL,
+                file_name VARCHAR(255) NOT NULL,
+                file_data BYTEA NOT NULL,
+                uploaded_by VARCHAR(50),
+                uploaded_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+            )
+        `);
+
 initDB();
 
 const requireLogin = (req, res, next) => {
@@ -214,6 +226,54 @@ app.get('/api/reports/summary', requireLogin, async (req, res) => {
 
 app.get('/', requireLogin, (req, res) => {
     res.sendFile(path.join(__dirname, 'public', 'index.html'));
+});
+// 5. DIRECTORS: REPORT FILE UPLOAD & DOWNLOAD ENGINE
+const multer = require('multer');
+const upload = multer({ storage: multer.memoryStorage() });
+
+// API: Get List of Uploaded Files
+app.get('/api/reports/list', requireLogin, async (req, res) => {
+    try {
+        const result = await pool.query('SELECT report_id, report_title, file_name, uploaded_by, uploaded_at FROM system_reports ORDER BY report_id DESC');
+        res.json(result.rows);
+    } catch (err) {
+        res.status(500).json({ error: err.message });
+    }
+});
+
+// API: Upload File to PostgreSQL
+app.post('/api/reports/upload', requireLogin, upload.single('report_file'), async (req, res) => {
+    const { report_title } = req.body;
+    const file = req.file;
+    const username = req.session.user.username;
+
+    if (!file) return res.status(400).send("Mallattoo faayilii dhabameera.");
+
+    try {
+        await pool.query(
+            'INSERT INTO system_reports (report_title, file_name, file_data, uploaded_by) VALUES ($1, $2, $3, $4)',
+            [report_title, file.originalname, file.buffer, username]
+        );
+        res.redirect('/?tab=reports');
+    } catch (err) {
+        console.error(err);
+        res.status(500).send("Error uploading report file.");
+    }
+});
+
+// API: Download Binary File safely from PostgreSQL
+app.get('/api/reports/download/:id', requireLogin, async (req, res) => {
+    try {
+        const result = await pool.query('SELECT file_name, file_data FROM system_reports WHERE report_id=$1', [req.params.id]);
+        if (result.rows.length === 0) return res.status(404).send("Faayiliin hin argamne.");
+
+        const { file_name, file_data } = result.rows[0];
+        res.setHeader('Content-Disposition', `attachment; filename="${file_name}"`);
+        res.setHeader('Content-Type', 'application/octet-stream');
+        res.send(file_data);
+    } catch (err) {
+        res.status(500).send("Download error.");
+    }
 });
 
 app.listen(PORT, () => { console.log(`Server is running smoothly on port ${PORT}`); });
