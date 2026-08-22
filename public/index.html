@@ -127,31 +127,52 @@
                         <h3 class="text-lg font-bold text-emerald-400 mb-4">📂 Tarree Gabaasa Ergamee</h3>
                         <table class="table">
                             <thead>
-                                <tr class="border-b border-white/10 text-xs font-bold text-slate-400 font-mono">
-                                    <th class="pb-3">Mata-duree</th>
-                                    <th class="pb-3">Maqaa Faayilii</th>
-                                    <th class="pb-3">Ergaa (By)</th>
-                                    <th class="pb-3">Tarkaanfii</th>
-                                </tr>
-                            </thead>
-                            <tbody id="reportUploadTableBody"></tbody>
+                                             <tbody id="reportUploadTableBody"></tbody>
                         </table>
                     </div>
                 </div>
             </div>
 
+            <!-- SECTION 3: BULCHIINSA QABEENYAA (Assets Fixed Position) -->
+            <div id="section-assets" class="tab-content" style="display: none;">
+                <div class="flex justify-between items-center border-b border-white/5 mb-6 pb-4">
+                    <h2 class="text-2xl font-black text-white">Bulchiinsa Qabeenya Mana Barnootaa</h2>
+                </div>
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                    <div class="bg-white/5 p-6 rounded-2xl border border-white/5 h-fit">
+                        <h3 class="text-lg font-bold text-indigo-400 mb-4">📝 Qabeenya Galmeessi</h3>
+                        <form action="/api/assets" method="POST" class="space-y-4">
+                            <input type="text" name="asset_name" placeholder="Maqaa Qabeenyaa" required>
+                            <input type="text" name="asset_type" placeholder="Gosa Qabeenyaa" required>
+                            <input type="number" name="quantity" placeholder="Baay'ina (Quantity)" required>
+                            <input type="text" name="school_name" placeholder="Mana Barumsaa Argamu" required>
+                            <select name="condition" required>
+                                <option value="Gaarii">Gaarii</option>
+                                <option value="Hojii Irra Jiru">Hojii Irra Jiru</option>
+                                <option value="Kan Mana Suphaa jiru">Kan Haayidame</option>
+                            </select>
+                            <button type="submit" class="w-full bg-blue-600 text-white p-3 rounded-xl font-bold cursor-pointer text-sm">💾 Qabeenya Kuusi</button>
                         </form>
                     </div>
                     <div class="lg:col-span-2 bg-white/5 p-6 rounded-2xl border border-white/5">
                         <div class="mb-4"><input type="text" id="searchAsset" onkeyup="searchTable('assetTableBody', 'searchAsset')" placeholder="🔍 Maqaadhaan barbaadi..." class="w-full p-2.5 border border-white/10 rounded-xl bg-slate-950/40 text-white text-xs"></div>
-                        <table class="table"><thead><tr class="border-b border-white/10 text-xs font-bold text-slate-400 font-mono"><th class="pb-3">Meeshaa</th><th class="pb-3">Baay'ina</th><th class="pb-3">Mana Barumsaa</th><th class="pb-3">Tarkaanfii</th></tr></thead><tbody id="assetTableBody"></tbody></table>
+                        <table class="table">
+                            <thead>
+                                <tr class="border-b border-white/10 text-xs font-bold text-slate-400 font-mono">
+                                    <th class="pb-3">Meeshaa</th>
+                                    <th class="pb-3">Baay'ina</th>
+                                    <th class="pb-3">Mana Barumsaa</th>
+                                    <th class="pb-3">Tarkaanfii</th>
+                                </tr>
+                            </thead>
+                            <tbody id="assetTableBody" class="text-sm text-slate-300"></tbody>
+                        </table>
                     </div>
                 </div>
             </div>
 
         </div>
     </div>
-
 <script>
     let currentUserRole = "director";
 
@@ -211,7 +232,7 @@
         });
     }
 
-    function editSchool(s) {
+        function editSchool(s) {
         document.getElementById('school-form-title').innerText = "✏️ Sirreessi: " + s.school_name;
         document.getElementById('schoolForm').action = "/api/schools/edit/" + s.school_id;
         document.getElementById('school_name').value = s.school_name;
@@ -220,14 +241,10 @@
         document.getElementById('principal_name').value = s.principal_name || '';
         document.getElementById('phone_number').value = s.phone_number || '';
     }
- // 4. Fetch Uploaded Reports List
-        const resRList = await fetch('/api/reports/list'); const rList = await resRList.json();
-        const tbodyR = document.getElementById('reportUploadTableBody'); tbodyR.innerHTML = '';
-        rList.forEach(r => {
-            tbodyR.innerHTML += `<tr style="border-bottom:1px solid rgba(255,255,255,0.05);"><td class="py-4 font-bold text-white">${r.report_title}</td><td class="text-xs text-slate-400 font-mono">${r.file_name}</td><td>${r.uploaded_by}</td><td><a href="/api/reports/download/${r.report_id}" class="text-xs bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 px-2.5 py-1 rounded-lg" style="text-decoration:none;">📥 Download</a></td></tr>`;
-        });
+
     const urlParams = new URLSearchParams(window.location.search);
     if(urlParams.get('tab')) { switchTab(urlParams.get('tab')); }
+
     loadData();
 </script>
 </body>
