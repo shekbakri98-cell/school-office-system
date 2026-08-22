@@ -4,7 +4,90 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Waajjira Barnootaa - Dashboard</title>
-    <link rel="stylesheet" href="/style.css">
+    <!-- Standalone Local Stylesheet Engine to bypass Render filters -->
+    <style>
+        *, ::before, ::after { box-sizing: border-box; border-width: 0; border-style: solid; border-color: #e5e7eb; }
+        body { margin: 0; line-height: inherit; background-color: #0f172a; color: #f8fafc; font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+        .flex { display: flex; }
+        .h-screen { height: 100vh; }
+        .overflow-hidden { overflow: hidden; }
+        .w-64 { width: 16rem; }
+        .bg-slate-950 { background-color: #020617; }
+        .bg-slate-900 { background-color: #0f172a; }
+        .bg-white\/5 { background-color: rgba(255, 255, 255, 0.05); }
+        .bg-slate-950\/40 { background-color: rgba(2, 6, 23, 0.4); }
+        .bg-indigo-600 { background-color: #4f46e5; }
+        .hover\:bg-indigo-700:hover { background-color: #4338ca; }
+        .bg-indigo-500\/10 { background-color: rgba(99, 102, 241, 0.1); }
+        .text-white { color: #fff; }
+        .text-slate-100 { color: #f8fafc; }
+        .text-slate-200 { color: #e2e8f0; }
+        .text-slate-300 { color: #cbd5e1; }
+        .text-slate-400 { color: #94a3b8; }
+        .text-indigo-300 { color: #c7d2fe; }
+        .text-indigo-400 { color: #818cf8; }
+        .text-emerald-400 { color: #34d399; }
+        .p-5 { padding: 1.25rem; }
+        .p-6 { padding: 1.5rem; }
+        .p-8 { padding: 2rem; }
+        .p-3 { padding: 0.75rem; }
+        .py-1 { padding-top: 0.25rem; padding-bottom: 0.25rem; }
+        .px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
+        .py-4 { padding-top: 1rem; padding-bottom: 1rem; }
+        .pb-3 { padding-bottom: 0.75rem; }
+        .pb-4 { padding-bottom: 1rem; }
+        .mb-6 { margin-bottom: 1.5rem; }
+        .mb-4 { margin-bottom: 1rem; }
+        .mb-2 { margin-bottom: 0.5rem; }
+        .mt-0\.5 { margin-top: 0.125rem; }
+        .w-full { width: 100%; }
+        .flex-col { flex-direction: column; }
+        .justify-between { justify-content: space-between; }
+        .items-center { align-items: center; }
+        .shadow-2xl { box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25); }
+        .shadow-xl { box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1); }
+        .border-r { border-right-width: 1px; }
+        .border-b { border-bottom-width: 1px; }
+        .border-l-4 { border-left-width: 4px; }
+        .border { border-width: 1px; }
+        .border-white\/5 { border-color: rgba(255, 255, 255, 0.05); }
+        .border-white\/10 { border-color: rgba(255, 255, 255, 0.1); }
+        .border-indigo-500\/20 { border-color: rgba(99, 102, 241, 0.2); }
+        .font-bold { font-weight: 700; }
+        .font-black { font-weight: 900; }
+        .font-medium { font-weight: 500; }
+        .tracking-wide { letter-spacing: 0.025em; }
+        .tracking-tight { letter-spacing: -0.025em; }
+        .text-xs { font-size: 0.75rem; }
+        .text-sm { font-size: 0.875rem; }
+        .text-lg { font-size: 1.125rem; }
+        .text-2xl { font-size: 1.5rem; }
+        .rounded-xl { border-radius: 0.75rem; }
+        .rounded-2xl { border-radius: 1rem; }
+        .rounded-full { border-radius: 9999px; }
+        .space-y-2 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.5rem; }
+        .space-y-4 > :not([hidden]) ~ :not([hidden]) { margin-top: 1rem; }
+        .gap-2 { gap: 0.5rem; }
+        .gap-3 { gap: 0.75rem; }
+        .gap-8 { gap: 2rem; }
+        .grid { display: grid; }
+        .grid-cols-1 { display: flex !important; flex-direction: row !important; gap: 1.5rem !important; width: 100% !important; margin-bottom: 2rem !important; }
+        .grid-cols-1 > div { flex: 1 !important; background-color: rgba(2, 6, 23, 0.4) !important; border: 1px solid rgba(255, 255, 255, 0.05) !important; padding: 1.25rem !important; border-radius: 0.75rem !important; }
+        @media (max-width: 768px) { .grid-cols-1 { flex-direction: column !important; } }
+        .flex-1 { flex: 1 1 0%; }
+        .overflow-y-auto { overflow-y: auto; }
+        .overflow-x-auto { overflow-x: auto; }
+        .h-fit { height: max-content; }
+        input, select, textarea { outline: none; background-color: rgba(2, 6, 23, 0.4); color: #fff; border: 1px solid rgba(255, 255, 255, 0.1); padding: 0.75rem; border-radius: 0.75rem; font-size: 0.875rem; width: 100%; transition: all 0.2s; }
+        input:focus, select:focus, textarea:focus { border-color: #6366f1; }
+        .cursor-pointer { cursor: pointer; }
+        .table { width: 100%; border-collapse: collapse; text-align: left; }
+        .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+        nav button { background-color: transparent !important; color: #cbd5e1 !important; border: 1px solid rgba(255, 255, 255, 0.05); }
+        nav button:hover { background-color: rgba(255, 255, 255, 0.05) !important; color: #ffffff !important; }
+        #tab-schools.bg-indigo-600, #tab-teachers.bg-indigo-600, #tab-assets.bg-indigo-600, #tab-reports.bg-indigo-600 { background-color: #4f46e5 !important; color: #ffffff !important; border-color: #6366f1 !important; }
+        form button[type="submit"] { color: #ffffff !important; font-weight: 900 !important; letter-spacing: 0.05em; }
+    </style>
 </head>
 <body class="bg-slate-900 text-slate-100 font-sans min-h-screen">
     <div class="flex h-screen overflow-hidden">
@@ -20,23 +103,23 @@
                     <button onclick="switchTab('schools')" id="tab-schools" class="w-full text-left flex items-center gap-3 p-3 rounded-xl bg-indigo-600 text-white font-medium cursor-pointer">🏫 Manneen Barnootaa</button>
                     <button onclick="switchTab('teachers')" id="tab-teachers" class="w-full text-left flex items-center gap-3 p-3 rounded-xl text-slate-300 hover:bg-white/5 cursor-pointer">👤 Galmee Barsiisotaa</button>
                     <button onclick="switchTab('assets')" id="tab-assets" class="w-full text-left flex items-center gap-3 p-3 rounded-xl text-slate-300 hover:bg-white/5 cursor-pointer">📦 Qabeenya (Assets)</button>
-              <button onclick="switchTab('reports')" id="tab-reports" class="w-full text-left flex items-center gap-3 p-3 rounded-xl text-slate-300 hover:bg-white/5 cursor-pointer">📁 Faayilii Gabaasaa (Upload)</button>
+                    <button onclick="switchTab('reports')" id="tab-reports" class="w-full text-left flex items-center gap-3 p-3 rounded-xl text-slate-300 hover:bg-white/5 cursor-pointer">📁 Faayilii Gabaasaa</button>
                 </nav>
             </div>
             <div class="space-y-2">
-                <p id="user-role-badge" class="text-[11px] text-center font-bold text-indigo-300 font-mono tracking-wider uppercase bg-white/5 p-2 rounded-lg border border-white/5"></p>
+                <!-- FIXED user role badge id wrapper element -->
+                <p id="user-role-badge" class="text-[11px] text-center font-bold text-indigo-300 font-mono tracking-wider uppercase bg-white/5 p-2 rounded-lg border border-white/5">👤 Haala: Loading...</p>
                 <a href="/logout" class="block text-center bg-red-600 hover:bg-red-700 text-white p-2.5 rounded-xl font-bold text-sm cursor-pointer" style="text-decoration:none;">Logout</a>
             </div>
         </div>
-
         <!-- Main Content Area -->
         <div class="flex-1 p-8 overflow-y-auto bg-slate-900">
             
-            <!-- LIVE SUMMARY REPORTS VIEW BOXES (Visible for Directors and Admin metrics) -->
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
-                <div class="p-4 rounded-xl border border-white/5 bg-slate-950/40"><p class="text-xs font-mono text-slate-400 uppercase">💥 Kofloo Manneen Barnootaa</p><h4 id="report-schools" class="text-2xl font-black text-indigo-400 mt-1">0</h4></div>
-                <div class="p-4 rounded-xl border border-white/5 bg-slate-950/40"><p class="text-xs font-mono text-slate-400 uppercase">💥 Baay'ina Barsiisotaa</p><h4 id="report-teachers" class="text-2xl font-black text-emerald-400 mt-1">0</h4></div>
-                <div class="p-4 rounded-xl border border-white/5 bg-slate-950/40"><p class="text-xs font-mono text-slate-400 uppercase">💥 Qabeenya Guutuu</p><h4 id="report-assets" class="text-2xl font-black text-amber-400 mt-1">0</h4></div>
+            <!-- LIVE SUMMARY STATISTICS CARDS -->
+            <div class="grid-cols-1">
+                <div><p class="text-xs font-mono text-slate-400 uppercase">🏫 Manneen Barnootaa</p><h4 id="report-schools" class="text-2xl font-black text-indigo-400 mt-1">0</h4></div>
+                <div><p class="text-xs font-mono text-slate-400 uppercase">👤 Baay'ina Barsiisotaa</p><h4 id="report-teachers" class="text-2xl font-black text-emerald-400 mt-1">0</h4></div>
+                <div><p class="text-xs font-mono text-slate-400 uppercase">📦 Qabeenya Guutuu</p><h4 id="report-assets" class="text-2xl font-black text-amber-400 mt-1">0</h4></div>
             </div>
 
             <!-- SECTION 1: MANNEEN BARNOOTAA -->
@@ -44,10 +127,9 @@
                 <div class="flex justify-between items-center border-b border-white/5 mb-6 pb-4">
                     <h2 class="text-2xl font-black text-white">Bulchiinsa Galmee Mana Barumsaa</h2>
                 </div>
-                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
-                    <!-- Controlled by script context dynamically below -->
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem;">
                     <div id="school-form-container" class="bg-white/5 p-6 rounded-2xl border border-white/5 h-fit">
-                        <h3 id="school-form-title" class="text-lg font-bold text-indigo-400 mb-4">Akaawuntii Haaraa</h3>
+                        <h3 id="school-form-title" class="text-lg font-bold text-indigo-400 mb-4">📝 Galmeessi / Sirreessi</h3>
                         <form id="schoolForm" action="/api/schools" method="POST" class="space-y-4">
                             <input type="text" name="school_name" id="school_name" placeholder="Maqaa Mana Barumsaa" required>
                             <select name="school_level" id="school_level" required><option value="Sad. 1ffaa (1-8)">Sad. 1ffaa (1-8)</option><option value="Sad. 2ffaa (9-12)">Sad. 2ffaa (9-12)</option></select>
@@ -57,18 +139,19 @@
                             <button type="submit" class="w-full bg-indigo-600 text-white p-3 rounded-xl font-bold cursor-pointer text-sm">💾 Kuusi (Save)</button>
                         </form>
                     </div>
-                    <div id="school-table-container" class="lg:col-span-2 bg-white/5 p-6 rounded-2xl border border-white/5">
+                    <div id="school-table-container" class="bg-white/5 p-6 rounded-2xl border border-white/5" style="grid-column: span 2;">
                         <div class="mb-4"><input type="text" id="searchSchool" onkeyup="searchTable('schoolTableBody', 'searchSchool')" placeholder="🔍 Maqaadhaan barbaadi..." class="w-full p-2.5 border border-white/10 rounded-xl bg-slate-950/40 text-white text-xs"></div>
-                        <table class="table"><thead><tr class="border-b border-white/10 text-xs font-bold text-slate-400 font-mono"><th class="pb-3">Maqaa</th><th class="pb-3">Sadarkaa</th><th class="pb-3">Daarektara</th><th class="pb-3">Tarkaanfii</th></tr></thead><tbody id="schoolTableBody"></tbody></table>
+                        <table class="table"><thead><tr class="border-b border-white/10 text-xs font-bold text-slate-400 font-mono"><th class="pb-3">Maqaa</th><th class="pb-3">Sadarkaa</th><th class="pb-3">Daarektara</th><th class="pb-3">Tarkaanfii</th></tr></thead><tbody id="schoolTableBody" class="text-sm text-slate-300"></tbody></table>
                     </div>
                 </div>
             </div>
+
             <!-- SECTION 2: BARSIISOTA -->
             <div id="section-teachers" class="tab-content" style="display: none;">
                 <div class="flex justify-between items-center border-b border-white/5 mb-6 pb-4">
                     <h2 class="text-2xl font-black text-white">Bulchiinsa Galmee Barsiisotaa</h2>
                 </div>
-                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem;">
                     <div class="bg-white/5 p-6 rounded-2xl border border-white/5 h-fit">
                         <h3 class="text-lg font-bold text-indigo-400 mb-4">📝 Barsiisaa Galmeessi</h3>
                         <form action="/api/teachers" method="POST" class="space-y-4">
@@ -80,9 +163,9 @@
                             <button type="submit" class="w-full bg-emerald-600 text-white p-3 rounded-xl font-bold cursor-pointer text-sm">💾 Barsiisaa Kuusi</button>
                         </form>
                     </div>
-                    <div class="lg:col-span-2 bg-white/5 p-6 rounded-2xl border border-white/5">
+                    <div class="bg-white/5 p-6 rounded-2xl border border-white/5" style="grid-column: span 2;">
                         <div class="mb-4"><input type="text" id="searchTeacher" onkeyup="searchTable('teacherTableBody', 'searchTeacher')" placeholder="🔍 Maqaadhaan barbaadi..." class="w-full p-2.5 border border-white/10 rounded-xl bg-slate-950/40 text-white text-xs"></div>
-                        <table class="table"><thead><tr class="border-b border-white/10 text-xs font-bold text-slate-400 font-mono"><th class="pb-3">Maqaa Guutuu</th><th class="pb-3">Subject</th><th class="pb-3">Mana Barumsaa</th><th class="pb-3">Tarkaanfii</th></tr></thead><tbody id="teacherTableBody"></tbody></table>
+                        <table class="table"><thead><tr class="border-b border-white/10 text-xs font-bold text-slate-400 font-mono"><th class="pb-3">Maqaa Guutuu</th><th class="pb-3">Subject</th><th class="pb-3">Mana Barumsaa</th><th class="pb-3">Tarkaanfii</th></tr></thead><tbody id="teacherTableBody" class="text-sm text-slate-300"></tbody></table>
                     </div>
                 </div>
             </div>
@@ -92,7 +175,7 @@
                 <div class="flex justify-between items-center border-b border-white/5 mb-6 pb-4">
                     <h2 class="text-2xl font-black text-white">Bulchiinsa Qabeenya Mana Barnootaa</h2>
                 </div>
-                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem;">
                     <div class="bg-white/5 p-6 rounded-2xl border border-white/5 h-fit">
                         <h3 class="text-lg font-bold text-indigo-400 mb-4">📝 Qabeenya Galmeessi</h3>
                         <form action="/api/assets" method="POST" class="space-y-4">
@@ -102,84 +185,40 @@
                             <input type="text" name="school_name" placeholder="Mana Barumsaa Argamu" required>
                             <select name="condition" required><option value="Gaarii">Gaarii</option><option value="Hojii Irra Jiru">Hojii Irra Jiru</option><option value="Kan Mana Suphaa jiru">Kan Haayidame</option></select>
                             <button type="submit" class="w-full bg-blue-600 text-white p-3 rounded-xl font-bold cursor-pointer text-sm">💾 Qabeenya Kuusi</button>
-                          <!-- SECTION 4: KUSAALEE GABAASAA (Text Report Interface) -->
+                        </form>
+                    </div>
+                    <div class="bg-white/5 p-6 rounded-2xl border border-white/5" style="grid-column: span 2;">
+                        <div class="mb-4"><input type="text" id="searchAsset" onkeyup="searchTable('assetTableBody', 'searchAsset')" placeholder="🔍 Maqaadhaan barbaadi..." class="w-full p-2.5 border border-white/10 rounded-xl bg-slate-950/40 text-white text-xs"></div>
+                        <table class="table"><thead><tr class="border-b border-white/10 text-xs font-bold text-slate-400 font-mono"><th class="pb-3">Meeshaa</th><th class="pb-3">Baay'ina</th><th class="pb-3">Mana Barumsaa</th><th class="pb-3">Tarkaanfii</th></tr></thead><tbody id="assetTableBody" class="text-sm text-slate-300"></tbody></table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECTION 4: KUSAALEE GABAASAA (Text Report Layout) -->
             <div id="section-reports" class="tab-content" style="display: none;">
                 <div class="flex justify-between items-center border-b border-white/5 mb-6 pb-4">
                     <h2 class="text-2xl font-black text-white">Bulchiinsa Kuusaa Gabaasaa Waajjiraa</h2>
                 </div>
-                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
-                    
-                    <!-- Form Box -->
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem;">
                     <div class="bg-white/5 p-6 rounded-2xl border border-white/5 h-fit">
                         <h3 class="text-lg font-bold text-indigo-400 mb-4">📝 Gabaasa Haaraa Barreessi</h3>
                         <form action="/api/reports/upload" method="POST" class="space-y-4">
                             <input type="text" name="report_title" placeholder="Mata-duree Gabaasaa" required>
                             <div>
-                                <label class="block text-xs font-bold text-slate-400 mb-2 uppercase">Ibsa Gabaasaa (Content)</label>
-                                <textarea name="report_content" placeholder="Odeeffannoo gabaasaa asitti barreessi..." required style="w-full; min-height:8rem; outline:none; background-color:rgba(2,6,23,0.4); color:#fff; border:1px solid rgba(255,255,255,0.1); padding:0.75rem; border-radius:0.75rem; font-size:0.875rem; width:100%;"></textarea>
+                                <label class="block text-xs font-bold text-slate-400 mb-2 uppercase">Ibsa Gabaasaa</label>
+                                <textarea name="report_content" placeholder="Odeeffannoo gabaasaa asitti barreessi..." required style="min-height:8rem;"></textarea>
                             </div>
                             <button type="submit" class="w-full bg-indigo-600 text-white p-3 rounded-xl font-bold cursor-pointer text-sm">🚀 Gabaasa Kuusi (Save)</button>
                         </form>
                     </div>
+                    <div class="bg-white/5 p-6 rounded-2xl border border-white/5" style="grid-column: span 2;">
+<thead><tr class="border-b border-white/10 text-xs font-bold text-slate-400 font-mono"><th class="pb-3">Mata-dureeErgaa (By) 
+    Tarkaanfii
+    ### ⚙️ Kutaa 3ffaa (Part 3): Core JavaScript Role Gates & Tab Switchers
 
-                    <!-- Table List Box -->
-                    <div class="lg:col-span-2 bg-white/5 p-6 rounded-2xl border border-white/5">
-                        <h3 class="text-lg font-bold text-emerald-400 mb-4">📂 Gabaasaalee Kuusaman</h3>
-                        <div class="mb-4"><input type="text" id="searchReport" onkeyup="searchTable('reportUploadTableBody', 'searchReport')" placeholder="🔍 Maqaadhaan barbaadi..." class="w-full p-2.5 border border-white/10 rounded-xl bg-slate-950/40 text-white text-xs"></div>
-                        <table class="table">
-                            <thead>
-                                <tr class="border-b border-white/10 text-xs font-bold text-slate-400 font-mono">
-                                    <th class="pb-3">Mata-duree</th>
-                                    <th class="pb-3">Ergaa (By)</th>
-                                    <th class="pb-3">Tarkaanfii</th>
-                                </tr>
-                            </thead>
-                            <tbody id="reportUploadTableBody" class="text-sm text-slate-300"></tbody>
-                        </table>
-                    </div>
-                </div>
-            </div>
+Kutaa xumuraa kana koodii Kutaa 2ffaa jala galchitee faayiliicha guutummaatti xumuri:
 
-            <!-- SECTION 3: BULCHIINSA QABEENYAA (Assets Fixed Position) -->
-            <div id="section-assets" class="tab-content" style="display: none;">
-                <div class="flex justify-between items-center border-b border-white/5 mb-6 pb-4">
-                    <h2 class="text-2xl font-black text-white">Bulchiinsa Qabeenya Mana Barnootaa</h2>
-                </div>
-                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
-                    <div class="bg-white/5 p-6 rounded-2xl border border-white/5 h-fit">
-                        <h3 class="text-lg font-bold text-indigo-400 mb-4">📝 Qabeenya Galmeessi</h3>
-                        <form action="/api/assets" method="POST" class="space-y-4">
-                            <input type="text" name="asset_name" placeholder="Maqaa Qabeenyaa" required>
-                            <input type="text" name="asset_type" placeholder="Gosa Qabeenyaa" required>
-                            <input type="number" name="quantity" placeholder="Baay'ina (Quantity)" required>
-                            <input type="text" name="school_name" placeholder="Mana Barumsaa Argamu" required>
-                            <select name="condition" required>
-                                <option value="Gaarii">Gaarii</option>
-                                <option value="Hojii Irra Jiru">Hojii Irra Jiru</option>
-                                <option value="Kan Mana Suphaa jiru">Kan Haayidame</option>
-                            </select>
-                            <button type="submit" class="w-full bg-blue-600 text-white p-3 rounded-xl font-bold cursor-pointer text-sm">💾 Qabeenya Kuusi</button>
-                        </form>
-                    </div>
-                    <div class="lg:col-span-2 bg-white/5 p-6 rounded-2xl border border-white/5">
-                        <div class="mb-4"><input type="text" id="searchAsset" onkeyup="searchTable('assetTableBody', 'searchAsset')" placeholder="🔍 Maqaadhaan barbaadi..." class="w-full p-2.5 border border-white/10 rounded-xl bg-slate-950/40 text-white text-xs"></div>
-                        <table class="table">
-                            <thead>
-                                <tr class="border-b border-white/10 text-xs font-bold text-slate-400 font-mono">
-                                    <th class="pb-3">Meeshaa</th>
-                                    <th class="pb-3">Baay'ina</th>
-                                    <th class="pb-3">Mana Barumsaa</th>
-                                    <th class="pb-3">Tarkaanfii</th>
-                                </tr>
-                            </thead>
-                            <tbody id="assetTableBody" class="text-sm text-slate-300"></tbody>
-                        </table>
-                    </div>
-                </div>
-            </div>
-
-        </div>
-    </div>
+```html
 <script>
     let currentUserRole = "director";
 
@@ -196,50 +235,70 @@
         for (let i = 0; i < rows.length; i++) {
             const cells = rows[i].getElementsByTagName('td');
             if(cells.length > 0) {
-                const text = cells[0].textContent || cells[1].innerText;
+                const text = rows[i].textContent || rows[i].innerText;
                 rows[i].style.display = text.toLowerCase().includes(filter) ? "" : "none";
             }
         }
     }
 
     async function loadData() {
-        const resUser = await fetch('/api/auth/user'); const user = await resUser.json();
-        currentUserRole = user.role;
-        document.getElementById('user-role-badge').innerText = `👤 Haala: ${user.role}`;
+        try {
+            // Fetches authenticated session context details dynamically from Node API
+            const resUser = await fetch('/api/auth/user'); 
+            const user = await resUser.json();
+            currentUserRole = user.role;
+            
+            document.getElementById('user-role-badge').innerText = `👤 Haala: ${user.role.toUpperCase()}`;
 
-        // Hide school creation interface form if logged in user is a director
-        if(user.role === 'director') {
-            document.getElementById('school-form-container').style.display = 'none';
-            document.getElementById('school-table-container').className = "lg:col-span-3 bg-white/5 p-6 rounded-2xl border border-white/5";
+            // Hides form field structures gracefully downstream if user context matches Director roles
+            if(user.role === 'director') {
+                document.getElementById('school-form-container').style.display = 'none';
+                document.getElementById('school-table-container').style.gridColumn = "span 3";
+            } else {
+                document.getElementById('school-form-container').style.display = 'block';
+                document.getElementById('school-table-container').style.gridColumn = "span 2";
+            }
+
+            // Summary Statistics Counter values
+            const resR = await fetch('/api/reports/summary'); const report = await resR.json();
+            document.getElementById('report-schools').innerText = report.total_schools;
+            document.getElementById('report-teachers').innerText = report.total_teachers;
+            document.getElementById('report-assets').innerText = report.total_assets;
+
+            // Render Schools Table
+            const resS = await fetch('/api/schools'); const schools = await resS.json();
+            const tbodyS = document.getElementById('schoolTableBody'); tbodyS.innerHTML = '';
+            schools.forEach(s => {
+                let actions = user.role === 'admin' ? `<button onclick="editSchool(${JSON.stringify(s).replace(/"/g, '&quot;')})" class="text-xs bg-amber-500/20 text-amber-400 border border-amber-500/30 px-2.5 py-1 rounded-lg cursor-pointer">✏️ Edit</button> <a href="/api/schools/delete/${s.school_id}" class="text-xs bg-red-500/20 text-red-400 border border-red-500/30 px-2.5 py-1 rounded-lg">❌ Delete</a>` : `<span class="text-xs text-slate-500 font-mono">No Access</span>`;
+                tbodyS.innerHTML += `<tr style="border-bottom:1px solid rgba(255,255,255,0.05);"><td class="py-4 font-bold text-white">${s.school_name}</td><td>${s.school_level}</td><td>${s.principal_name || '-'}</td><td class="py-4 flex gap-2">${actions}</td></tr>`;
+            });
+
+            // Render Teachers Table
+            const resT = await fetch('/api/teachers'); const teachers = await resT.json();
+            const tbodyT = document.getElementById('teacherTableBody'); tbodyT.innerHTML = '';
+            teachers.forEach(t => {
+                tbodyT.innerHTML += `<tr style="border-bottom:1px solid rgba(255,255,255,0.05);"><td class="py-4 font-bold text-white">${t.full_name}</td><td>${t.subject}</td><td>${t.school_name}</td><td><a href="/api/teachers/delete/${t.teacher_id}" class="text-xs bg-red-500/20 text-red-400 border border-red-500/30 px-2.5 py-1 rounded-lg">❌ Delete</a></td></tr>`;
+            });
+
+            // Render Assets Table
+            const resA = await fetch('/api/assets'); const assets = await resA.json();
+            const tbodyA = document.getElementById('assetTableBody'); tbodyA.innerHTML = '';
+            assets.forEach(a => {
+                tbodyA.innerHTML += `<tr style="border-bottom:1px solid rgba(255,255,255,0.05);"><td class="py-4 font-bold text-white">${a.asset_name}</td><td>${a.quantity}</td><td>${a.school_name}</td><td><a href="/api/assets/delete/${a.asset_id}" class="text-xs bg-red-500/20 text-red-400 border border-red-500/30 px-2.5 py-1 rounded-lg">❌ Delete</a></td></tr>`;
+            });
+
+            // Render Text Reports Table List safely
+            const resRList = await fetch('/api/reports/list'); const rList = await resRList.json();
+            const tbodyR = document.getElementById('reportUploadTableBody'); tbodyR.innerHTML = '';
+            rList.forEach(r => {
+                tbodyR.innerHTML += `<tr style="border-bottom:1px solid rgba(255,255,255,0.05);"><td class="py-4 font-bold text-white">${r.report_title}</td><td>${r.uploaded_by}</td><td><a href="/api/reports/delete/${r.report_id}" class="text-xs bg-red-500/20 text-red-400 border border-red-500/30 px-2.5 py-1 rounded-lg">❌ Delete</a></td></tr>`;
+            });
+        } catch (err) {
+            console.error("Data tracking pipeline rendering error:", err);
         }
-
-        // Summary Statistics Reports metrics loader context
-        const resR = await fetch('/api/reports/summary'); const report = await resR.json();
-        document.getElementById('report-schools').innerText = report.total_schools;
-        document.getElementById('report-teachers').innerText = report.total_teachers;
-        document.getElementById('report-assets').innerText = report.total_assets;
-
-        const resS = await fetch('/api/schools'); const schools = await resS.json();
-        const tbodyS = document.getElementById('schoolTableBody'); tbodyS.innerHTML = '';
-        schools.forEach(s => {
-            let actions = user.role === 'admin' ? `<button onclick="editSchool(${JSON.stringify(s).replace(/"/g, '&quot;')})" class="text-xs bg-amber-500/20 text-amber-400 border border-amber-500/30 px-2.5 py-1 rounded-lg cursor-pointer">✏️ Edit</button> <a href="/api/schools/delete/${s.school_id}" class="text-xs bg-red-500/20 text-red-400 border border-red-500/30 px-2.5 py-1 rounded-lg">❌ Delete</a>` : `<span class="text-xs text-slate-500 font-mono">No Access</span>`;
-            tbodyS.innerHTML += `<tr style="border-bottom:1px solid rgba(255,255,255,0.05);"><td class="py-4 font-bold text-white">${s.school_name}</td><td>${s.school_level}</td><td>${s.principal_name || '-'}</td><td class="py-4 flex gap-2">${actions}</td></tr>`;
-        });
-
-        const resT = await fetch('/api/teachers'); const teachers = await resT.json();
-        const tbodyT = document.getElementById('teacherTableBody'); tbodyT.innerHTML = '';
-        teachers.forEach(t => {
-            tbodyT.innerHTML += `<tr style="border-bottom:1px solid rgba(255,255,255,0.05);"><td class="py-4 font-bold text-white">${t.full_name}</td><td>${t.subject}</td><td>${t.school_name}</td><td><a href="/api/teachers/delete/${t.teacher_id}" class="text-xs bg-red-500/20 text-red-400 border border-red-500/30 px-2.5 py-1 rounded-lg">❌ Delete</a></td></tr>`;
-        });
-
-        const resA = await fetch('/api/assets'); const assets = await resA.json();
-        const tbodyA = document.getElementById('assetTableBody'); tbodyA.innerHTML = '';
-        assets.forEach(a => {
-            tbodyA.innerHTML += `<tr style="border-bottom:1px solid rgba(255,255,255,0.05);"><td class="py-4 font-bold text-white">${a.asset_name}</td><td>${a.quantity}</td><td>${a.school_name}</td><td><a href="/api/assets/delete/${a.asset_id}" class="text-xs bg-red-500/20 text-red-400 border border-red-500/30 px-2.5 py-1 rounded-lg">❌ Delete</a></td></tr>`;
-        });
     }
 
-        function editSchool(s) {
+    function editSchool(s) {
         document.getElementById('school-form-title').innerText = "✏️ Sirreessi: " + s.school_name;
         document.getElementById('schoolForm').action = "/api/schools/edit/" + s.school_id;
         document.getElementById('school_name').value = s.school_name;
@@ -248,12 +307,6 @@
         document.getElementById('principal_name').value = s.principal_name || '';
         document.getElementById('phone_number').value = s.phone_number || '';
     }
-            // 4. Fetch Reports List Safely
-            const resRList = await fetch('/api/reports/list'); const rList = await resRList.json();
-            const tbodyR = document.getElementById('reportUploadTableBody'); tbodyR.innerHTML = '';
-            rList.forEach(r => {
-                tbodyR.innerHTML += `<tr style="border-bottom:1px solid rgba(255,255,255,0.05);"><td class="py-4 font-bold text-white">${r.report_title}</td><td>${r.uploaded_by}</td><td><a href="/api/reports/delete/${r.report_id}" class="text-xs bg-red-500/20 text-red-400 border border-red-500/30 px-2.5 py-1 rounded-lg">❌ Delete</a></td></tr>`;
-            });
 
     const urlParams = new URLSearchParams(window.location.search);
     if(urlParams.get('tab')) { switchTab(urlParams.get('tab')); }
